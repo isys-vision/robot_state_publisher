@@ -68,7 +68,7 @@ JointStateListener::JointStateListener(const std::shared_ptr<RobotStatePublisher
   n_tilde.param("publish_frequency", publish_freq, 50.0);
   // set queue size for listener
   int listener_queue_size;
-  n_tilde.param("listener_queue_size", listener_queue_size, 1);
+  n_tilde.param("listener_queue_size", listener_queue_size, 5);
   // set whether to use the /tf_static latched static transform broadcaster
   n_tilde.param("use_tf_static", use_tf_static_, true);
   // ignore_timestamp_ == true, joins_states messages are accepted, no matter their timestamp
