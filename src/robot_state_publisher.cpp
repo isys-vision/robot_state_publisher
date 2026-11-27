@@ -121,14 +121,17 @@ std::string prefix_frame(const std::string & tf_prefix, const std::string & fram
 // publish moving transforms
 void RobotStatePublisher::publishTransforms(const std::map<std::string, double>& joint_positions, const ros::Time& time, const std::string & tf_prefix)
 {
-  ROS_DEBUG("Publishing transforms for moving joints");
+  ROS_DEBUG("Publishing transforms for moving joints from %.9f", time.toSec());
   std::vector<geometry_msgs::TransformStamped> tf_transforms;
+
+  static uint32_t seq = 0;
 
   // loop over all joints
   for (std::map<std::string, double>::const_iterator jnt = joint_positions.begin(); jnt != joint_positions.end(); jnt++) {
     std::map<std::string, SegmentPair>::const_iterator seg = segments_.find(jnt->first);
     if (seg != segments_.end()) {
       geometry_msgs::TransformStamped tf_transform = tf2::kdlToTransform(seg->second.segment.pose(jnt->second));
+      tf_transform.header.seq = seq++;
       tf_transform.header.stamp = time;
       tf_transform.header.frame_id = prefix_frame(tf_prefix, seg->second.root);
       tf_transform.child_frame_id = prefix_frame(tf_prefix, seg->second.tip);
